@@ -18,7 +18,7 @@ export default function SideBar({ children }) {
   const { id } = useContext(Context);
 
   return (
-    <SidebarProvider>
+    <SidebarProvider isOpen={false}>
       <SidebarInset>
         <header className="sticky top-0 z-50 flex h-16 shrink-0 items-center gap-3 border-b px-4 lg:px-6 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm">
           {/* زر القائمة للموبايل */}

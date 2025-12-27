@@ -2,15 +2,14 @@ import { FetchAllNotifications } from "@/api/route";
 import Error from "@/utils/Error";
 import LoadingScreen from "@/utils/LoadingScreen";
 import { useQuery } from "@tanstack/react-query";
-import React from "react";
-
-import DeleteIcon from "../ui/delete-icon";
+import React, { useState } from "react";
+import DeleteNotification from "./DeleteNotification";
+import SmartPagination from "@/hooks/SmartPagination";
 
 function GetAllNotification() {
-  const ConfigQueryNotification = FetchAllNotifications();
-
+  const [currentPage, setCurrentPage] = useState(1);
   const { data, isError, isLoading, refetch } = useQuery(
-    ConfigQueryNotification
+    FetchAllNotifications(currentPage)
   );
 
   if (isLoading) {
@@ -31,6 +30,8 @@ function GetAllNotification() {
 
   const notifications = data?.labs || [];
 
+  const pagination = data?.pagination || { total: 0, page: 1, pages: 1 };
+
   return (
     <div className="p-4" dir="rtl">
       <div className="space-y-4">
@@ -42,34 +43,34 @@ function GetAllNotification() {
               key={notification._id}
               className="border rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow"
             >
-              <div className="flex justify-between items-start mb-2">
+              <div className="flex justify-between items-start mb-2 text-center font-medium">
                 <h3 className="font-bold text-lg">
                   {notification.lab?.labName}
                 </h3>
-                <div className="flex items-center gap-2">
-                  <span className="text-sm text-gray-500">
-                    {new Date(notification.createdAt).toLocaleDateString(
-                      "ar-SA",
-                      {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      }
-                    )}
+                <div className="flex flex-col items-center gap-1">
+                  <span className="text-sm text-blue-600 dark:text-blue-400 font-medium">
+                    {notification?.createdAt
+                      ? new Date(notification.createdAt).toLocaleDateString(
+                          "ar-IQ"
+                        )
+                      : "-"}
                   </span>
-
-                  {/* Delete icon button */}
-                  <button
-                    type="button"
-                    className="hover:bg-red-100 rounded-full p-1 transition-colors"
-                    title="حذف الإشعار"
-                  >
-                    <DeleteIcon   />
-                  </button>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">
+                    {notification?.createdAt
+                      ? new Date(notification.createdAt).toLocaleTimeString(
+                          "ar-IQ",
+                          {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          }
+                        )
+                      : ""}
+                  </span>
                 </div>
               </div>
-
-              <p className="mb-3 text-gray-700">{notification.message}</p>
-
+              <p className="mb-3 text-gray-600 dark:text-gray-400">
+                {notification.message}
+              </p>
               <div className="space-y-1 text-sm">
                 <div className="flex items-center gap-2">
                   <span className="font-semibold">من:</span>
@@ -89,9 +90,23 @@ function GetAllNotification() {
                   </div>
                 )}
               </div>
+
+              <div className=" mt-4">
+                {/* Delete modal */}
+                <DeleteNotification data={notification} refetch={refetch} />
+              </div>
             </div>
           ))
         )}
+
+        {/* Pagination  */}
+        <div className="flex justify-center">
+          <SmartPagination
+            totalPages={pagination.pages}
+            currentPage={currentPage}
+            onPageChange={setCurrentPage}
+          />
+        </div>
       </div>
     </div>
   );

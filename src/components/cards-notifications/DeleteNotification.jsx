@@ -10,35 +10,55 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Trash2, AlertTriangle } from "lucide-react";
-
-export default function DeleteNotification() {
+import { useAxios } from "@/hooks/useAxios";
+import { toast } from "sonner";
+export default function DeleteNotification({ data, refetch }) {
   const [isLoading, setIsLoading] = useState(false);
   const [open, setOpen] = useState(false);
+  const axios = useAxios();
 
   const handleDelete = async () => {
     setIsLoading(true);
+    try {
+      const response = await axios.delete(`notifcation/${data._id}`);
+
+      if (response.data.success === false) {
+        toast.error(response.data.message || "فشل حذف الإشعار");
+        return;
+      }
+
+      toast.success("تم حذف الإشعار بنجاح");
+      refetch();
+      setOpen(false);
+    } catch (error) {
+      const errorMessage =
+        error.response?.data?.message || "حدث خطأ أثناء حذف الإشعار";
+      toast.error(errorMessage);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild className="flex gap-1 p-0.5">
-        <button className="flex items-center hover:bg-secondary/50  text-red-700 w-full rounded-md">
-          <Trash2 className="ml-3 h-4 w-4" />
-          حذف
+      <DialogTrigger asChild className="">
+        <button className="flex items-center   text-red-700 w-full rounded-md">
+          <Trash2 className="ml-1 h-4 w-4" />
+          حذف الإشعار
         </button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[450px]" dir="rtl">
         <DialogHeader>
           <div className="flex items-center gap-3 justify-center text-center">
             <DialogTitle className="text-lg font-semibold">
-              تأكيد حذف المختبر
+              تأكيد حذف الإشعار
             </DialogTitle>
           </div>
         </DialogHeader>
 
         <div className="space-y-4 py-4">
           <p className="text-base text-muted-foreground leading-relaxed">
-            هل أنت متأكد من حذف هذا المختبر؟ هذا الإجراء لا يمكن التراجع عنه.
+            هل أنت متأكد من رغبتك في حذف هذا الإشعار؟
           </p>
 
           <div className="rounded-lg bg-muted p-4 space-y-2">
@@ -46,20 +66,14 @@ export default function DeleteNotification() {
               <span className="text-sm font-medium text-muted-foreground">
                 اسم :
               </span>
-              <span className="font-semibold"> Name </span>
+              <span className="font-semibold"> {data.lab?.labName} </span>
             </div>
-            {/* <div className="flex justify-between items-center">
-              <span className="text-sm font-medium text-muted-foreground">
-                المسؤول:
-              </span>
-              <span className="font-medium">{labData.responsible}</span>
-            </div> */}
           </div>
 
           <div className="flex items-start gap-2 p-3 rounded-lg bg-destructive/5 border border-destructive/20">
             <AlertTriangle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
             <p className="text-sm text-destructive font-medium">
-              تحذير: سيتم حذف جميع البيانات المرتبطة بهذا ... نهائياً.
+              سيتم حذف هذا الإشعار نهائيًا ولا يمكن التراجع عن هذا الإجراء.
             </p>
           </div>
         </div>
@@ -85,7 +99,7 @@ export default function DeleteNotification() {
             ) : (
               <>
                 <Trash2 className="h-4 w-4" />
-                حذف نهائياً
+                حذف الإشعار
               </>
             )}
           </Button>

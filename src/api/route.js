@@ -142,13 +142,14 @@ export function FetchSamplesByLabId(
 }
 
 // Fetch all notifications
-export function FetchAllNotifications() {
+export function FetchAllNotifications(page = 1, limit = 2) {
   const axios = useAxios();
   return {
-    queryKey: ["notifications"],
+    queryKey: ["notifications", page],
     queryFn: async () => {
       try {
-        const response = await axios.get(`notifcation`);
+        const params = { page, limit };
+        const response = await axios.get(`notifcation`, { params });
         return response.data?.data;
       } catch (error) {
         console.error("Error fetching notifications:", error);
