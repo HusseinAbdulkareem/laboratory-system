@@ -6,8 +6,10 @@ import {
   Users2,
   Home,
   FlaskConical,
+  Bell,
 } from "lucide-react";
 import { Context } from "@/hooks/Context";
+const Notifications = lazy(() => import("@/page/Notifications"));
 
 // Lazy load all components
 const Samples = lazy(() => import("@/page/Samples"));
@@ -72,6 +74,17 @@ const HandleRoutes = () => {
 
       {
         type: "header",
+        name: "  الاشعارات",
+      },
+
+      {
+        path: "/notifications",
+        component: Notifications,
+        icon: Bell,
+        name: "اشعارات النظام",
+      },
+      {
+        type: "header",
         name: " مستخدمين النظام",
       },
       {
@@ -129,12 +142,6 @@ const HandleRoutes = () => {
         icon: ReceiptPoundSterling,
         name: "نتائج المختبر الفرعي",
       },
-      // {
-      //   path: "/users",
-      //   component: Users,
-      //   icon: Users2,
-      //   name: "المستخدمين",
-      // },
     ];
 
   return [];

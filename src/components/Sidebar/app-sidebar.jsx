@@ -110,8 +110,8 @@ export function AppSidebar({ ...props }) {
                       isActive={active}
                       className={
                         active
-                          ? "bg-amber-600 text-white hover:bg-amber-700 dark:bg-amber-700 dark:hover:bg-amber-600 rounded-lg shadow-sm"
-                          : "hover:bg-amber-50 dark:hover:bg-amber-900/30 rounded-lg transition-colors"
+                          ? "bg-amber-600 text-white hover:bg-amber-700 dark:bg-amber-700 dark:hover:bg-amber-600 rounded-lg border border-amber-700 shadow-sm"
+                          : "hover:bg-amber-50 dark:hover:bg-amber-900/30 rounded-lg transition-colors "
                       }
                     >
                       <Link
