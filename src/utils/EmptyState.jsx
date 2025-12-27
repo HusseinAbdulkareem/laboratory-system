@@ -3,7 +3,7 @@ import { TableRow, TableCell } from "@/components/ui/table";
 
 export default function EmptyState() {
   return (
-    <TableRow>
+    <TableRow key="empty-state">
       <TableCell colSpan={10} className="text-center py-14">
         <div className="flex flex-col items-center justify-center gap-5 px-4">
           <div className="relative flex flex-col items-center">
