@@ -142,7 +142,7 @@ export function FetchSamplesByLabId(
 }
 
 // Fetch all notifications
-export function FetchAllNotifications(page = 1, limit = 2) {
+export function FetchAllNotifications(page = 1, limit = 10) {
   const axios = useAxios();
   return {
     queryKey: ["notifications", page],

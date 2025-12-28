@@ -33,7 +33,7 @@ const HandleRoutes = () => {
 
       {
         type: "header",
-        name: "الرئيسية المختبر ",
+        name: "الرئيسية المختبر  ",
       },
       {
         path: "/labs",

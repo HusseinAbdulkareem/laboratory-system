@@ -2,7 +2,7 @@ import { useState } from "react";
 // import { useContext, useState } from "react";
 import { Button } from "@/components/ui/button";
 import GetAllNotification from "@/components/cards-notifications/GetAllNotification";
-import SentNotification from "@/components/cards-notifications/SentNotification";
+import AddNotification from "@/components/cards-notifications/AddNotification";
 
 // import { Context } from "@/hooks/Context";
 
@@ -43,7 +43,7 @@ function Notifications() {
 
           {activeTab === 1 && (
             <div>
-              <SentNotification />
+              <AddNotification />
             </div>
           )}
         </div>

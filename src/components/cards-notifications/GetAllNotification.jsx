@@ -34,7 +34,7 @@ function GetAllNotification() {
 
   return (
     <div className="p-4" dir="rtl">
-      <div className="space-y-4">
+      <div className=" grid grid-cols-2 gap-4">
         {notifications.length === 0 ? (
           <p className="text-center text-gray-500">لا توجد إشعارات</p>
         ) : (
@@ -98,15 +98,14 @@ function GetAllNotification() {
             </div>
           ))
         )}
-
-        {/* Pagination  */}
-        <div className="flex justify-center">
-          <SmartPagination
-            totalPages={pagination.pages}
-            currentPage={currentPage}
-            onPageChange={setCurrentPage}
-          />
-        </div>
+      </div>
+      {/* Pagination  */}
+      <div className="flex justify-center mt-8">
+        <SmartPagination
+          totalPages={pagination.pages}
+          currentPage={currentPage}
+          onPageChange={setCurrentPage}
+        />
       </div>
     </div>
   );
