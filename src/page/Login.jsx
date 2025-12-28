@@ -27,7 +27,6 @@ function Login() {
     e.preventDefault();
     e.stopPropagation();
 
-    // Validation
     if (!username.trim()) {
       toast.error("يرجى إدخال اسم المستخدم");
       return;
@@ -45,6 +44,12 @@ function Login() {
         username,
         password,
       });
+
+      if (response.data?.success === false) {
+        toast.error(response.data?.message || "حدث خطأ أثناء تسجيل الدخول");
+        setIsLoading(false);
+        return;
+      }
 
       const token = response.data?.data?.token || response.data?.token;
       const user = response.data?.data?.user || response.data?.user;
