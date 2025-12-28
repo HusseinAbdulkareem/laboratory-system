@@ -1,24 +1,24 @@
 import React, { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useAxios } from "@/hooks/useAxios";
 import { FetchUsersSelect } from "@/api/route";
 
-import { Textarea } from "../ui/textarea";
-import { useQuery } from "@tanstack/react-query";
-import { toast } from "sonner";
-import { Checkbox } from "@/components/ui/checkbox";
-
 export default function AddNotification({ refetch }) {
-  const { data: usersData } = useQuery(FetchUsersSelect());
-  const users = usersData?.users || [];
-  const [isLoading, setIsLoading] = useState(false);
-  const [selectedUsers, setSelectedUsers] = useState([]);
-  const [formData, setFormData] = useState({
-    message: "",
-  });
   const axios = useAxios();
+  const { data: usersData, isLoading: isLoadingUsers } = useQuery(
+    FetchUsersSelect()
+  );
+  const users = usersData?.users || [];
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [selectedUsers, setSelectedUsers] = useState([]);
+  const [message, setMessage] = useState("");
 
   const handleUserToggle = (userId) => {
     setSelectedUsers((prev) =>
@@ -36,48 +36,68 @@ export default function AddNotification({ refetch }) {
     }
   };
 
-  const handelSubmit = async (e) => {
-    e.preventDefault();
-
-    // Validation
+  const validateForm = () => {
     if (selectedUsers.length === 0) {
       toast.error("يرجى اختيار مستلم واحد على الأقل");
-      return;
+      return false;
     }
 
-    if (!formData.message.trim()) {
+    if (!message.trim()) {
       toast.error("يرجى إدخال رسالة الإشعار");
+      return false;
+    }
+
+    return true;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!validateForm()) {
       return;
     }
 
-    setIsLoading(true);
+    setIsSubmitting(true);
+
     try {
       const response = await axios.post("notifcation", {
         sendTo: selectedUsers,
-        message: formData.message,
+        message: message.trim(),
       });
 
       if (response.data.success === false) {
         toast.error(response.data.message || "فشل إرسال الإشعار");
         return;
       }
+
       toast.success("تم إرسال الإشعار بنجاح");
-      refetch();
+
+      // Reset form
       setSelectedUsers([]);
-      setFormData({ message: "" });
+      setMessage("");
+
+      // Refetch notifications list
+      if (refetch) {
+        refetch();
+      }
     } catch (error) {
+      console.error("Error sending notification:", error);
       toast.error(
         error?.response?.data?.message || "حدث خطأ أثناء إرسال الإشعار"
       );
     } finally {
-      setIsLoading(false);
+      setIsSubmitting(false);
     }
   };
 
   const handleReset = () => {
     setSelectedUsers([]);
-    setFormData({ message: "" });
+    setMessage("");
   };
+
+  const isFormDisabled = isSubmitting || isLoadingUsers;
+  const isAllSelected =
+    users.length > 0 && selectedUsers.length === users.length;
 
   return (
     <div className="w-full max-w-7xl mx-auto">
@@ -86,8 +106,9 @@ export default function AddNotification({ refetch }) {
           <h2 className="text-2xl font-semibold">إرسال إشعار جديد</h2>
         </div>
 
-        <form onSubmit={handelSubmit}>
-          <div className="grid gap-4">
+        <form onSubmit={handleSubmit}>
+          <div className="grid gap-6">
+            {/* Users Selection Section */}
             <div className="grid gap-3">
               <div className="flex items-center justify-between">
                 <Label>إرسال إلى ({selectedUsers.length} محدد)</Label>
@@ -96,15 +117,26 @@ export default function AddNotification({ refetch }) {
                   variant="outline"
                   size="sm"
                   onClick={handleSelectAll}
-                  disabled={isLoading || users.length === 0}
+                  disabled={isFormDisabled || users.length === 0}
+                  aria-label={
+                    isAllSelected
+                      ? "إلغاء تحديد جميع المستخدمين"
+                      : "تحديد جميع المستخدمين"
+                  }
                 >
-                  {selectedUsers.length === users.length
-                    ? "إلغاء تحديد الكل"
-                    : "تحديد الكل"}
+                  {isAllSelected ? "إلغاء تحديد الكل" : "تحديد الكل"}
                 </Button>
               </div>
-              <div className="border   rounded-lg p-4 max-h-60 overflow-y-auto">
-                {users && users.length > 0 ? (
+
+              <div className="border rounded-lg p-4 max-h-60 overflow-y-auto">
+                {isLoadingUsers ? (
+                  <div className="flex items-center justify-center py-8">
+                    <span className="h-6 w-6 border-2 border-current border-r-transparent rounded-full animate-spin" />
+                    <span className="mr-2 text-sm text-muted-foreground">
+                      جارِ تحميل المستخدمين...
+                    </span>
+                  </div>
+                ) : users.length > 0 ? (
                   <div className="space-y-3">
                     {users.map((user) => (
                       <div
@@ -115,7 +147,8 @@ export default function AddNotification({ refetch }) {
                           id={user._id}
                           checked={selectedUsers.includes(user._id)}
                           onCheckedChange={() => handleUserToggle(user._id)}
-                          disabled={isLoading}
+                          disabled={isFormDisabled}
+                          aria-label={`اختيار ${user.fullName}`}
                         />
                         <label
                           htmlFor={user._id}
@@ -127,46 +160,52 @@ export default function AddNotification({ refetch }) {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-sm text-muted-foreground text-center">
+                  <p className="text-sm text-muted-foreground text-center py-4">
                     لا يوجد مستخدمين
                   </p>
                 )}
               </div>
             </div>
 
+            {/* Message Section */}
             <div className="grid gap-3">
               <Label htmlFor="message">الرسالة</Label>
               <Textarea
-                placeholder="ادخل نص الإشعار"
                 id="message"
-                className="resize-none h-40"
                 name="message"
-                value={formData.message}
-                onChange={(e) =>
-                  setFormData({ ...formData, message: e.target.value })
-                }
-                disabled={isLoading}
+                placeholder="ادخل نص الإشعار"
+                className="resize-none h-40"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                disabled={isFormDisabled}
+                aria-required="true"
               />
             </div>
           </div>
 
+          {/* Action Buttons */}
           <div className="flex justify-between items-center gap-3 mt-6">
-            <Button type="submit" disabled={isLoading}>
-              {isLoading ? (
+            <Button
+              type="submit"
+              disabled={isFormDisabled}
+              aria-label="إرسال الإشعار"
+            >
+              {isSubmitting ? (
                 <>
                   <span className="h-4 w-4 border-2 border-current border-r-transparent rounded-full animate-spin ml-2" />
                   جارِ الإرسال...
                 </>
               ) : (
-                <>إرسال الإشعار</>
+                "إرسال الإشعار"
               )}
             </Button>
 
             <Button
               type="button"
               onClick={handleReset}
-              disabled={isLoading}
+              disabled={isFormDisabled}
               variant="outline"
+              aria-label="إعادة تعيين النموذج"
             >
               إعادة تعيين
             </Button>

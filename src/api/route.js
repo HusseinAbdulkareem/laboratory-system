@@ -162,6 +162,29 @@ export function FetchAllNotifications(page = 1, limit = 10) {
   };
 }
 
+// Fetch notifications by lab ID
+export function FetchByIdNotifications(labId, page = 1, limit = 10) {
+  const axios = useAxios();
+  return {
+    queryKey: ["notificationById", labId, page],
+    queryFn: async () => {
+      try {
+        const params = { page, limit, lab: labId };
+        const response = await axios.get("notifcation", {
+          params,
+        });
+        return response.data?.data;
+      } catch (error) {
+        console.error("Error fetching notification by ID:", error);
+        return [];
+      }
+    },
+    staleTime: 10 * 60 * 1000,
+    cacheTime: 15 * 60 * 1000,
+    refetchOnWindowFocus: false,
+  };
+}
+
 // selete
 
 //  FetchAllSamplesSelect

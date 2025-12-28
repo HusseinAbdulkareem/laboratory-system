@@ -9,6 +9,7 @@ import {
   Bell,
 } from "lucide-react";
 import { Context } from "@/hooks/Context";
+import GetByIdNotification from "@/page/GetByIdNotification";
 const Notifications = lazy(() => import("@/page/Notifications"));
 
 // Lazy load all components
@@ -82,6 +83,13 @@ const HandleRoutes = () => {
         component: Notifications,
         icon: Bell,
         name: "اشعارات النظام",
+      },
+
+      {
+        path: "/notificationById",
+        component: GetByIdNotification,
+        icon: Bell,
+        name: "اشعارات المختبر الفرعي",
       },
       {
         type: "header",
