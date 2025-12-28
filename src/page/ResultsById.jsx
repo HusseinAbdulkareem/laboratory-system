@@ -57,7 +57,6 @@ export default function ResultsById() {
     ? data.results
     : [];
 
-  // فلترة النتائج بناءً على البحث
   const results = allResults.filter((result) => {
     if (!searchSampleId) return true;
     const sampleId = result?.sample?.sampleId || "";
@@ -133,7 +132,7 @@ export default function ResultsById() {
                           </span>
                         </TableCell>
                         <TableCell className="text-center font-medium">
-                          <span className="text-amber-700 dark:text-amber-400 font-semibold">
+                          <span className="  font-semibold">
                             {result?.sample?.sampleId || " لا توجد عينة"}
                           </span>
                         </TableCell>

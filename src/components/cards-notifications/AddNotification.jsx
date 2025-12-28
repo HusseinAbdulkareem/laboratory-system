@@ -64,7 +64,6 @@ export default function AddNotification({ refetch }) {
         sendTo: selectedUsers,
         message: message.trim(),
       });
-
       if (response.data.success === false) {
         toast.error(response.data.message || "فشل إرسال الإشعار");
         return;
@@ -72,11 +71,9 @@ export default function AddNotification({ refetch }) {
 
       toast.success("تم إرسال الإشعار بنجاح");
 
-      // Reset form
       setSelectedUsers([]);
       setMessage("");
 
-      // Refetch notifications list
       if (refetch) {
         refetch();
       }

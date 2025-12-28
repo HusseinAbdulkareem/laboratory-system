@@ -85,12 +85,12 @@ const HandleRoutes = () => {
         name: "اشعارات النظام",
       },
 
-      {
-        path: "/notificationById",
-        component: GetByIdNotification,
-        icon: Bell,
-        name: "اشعارات المختبر الفرعي",
-      },
+      // {
+      //   path: "/notificationById",
+      //   component: GetByIdNotification,
+      //   icon: Bell,
+      //   name: "اشعارات المختبر الفرعي",
+      // },
       {
         type: "header",
         name: " مستخدمين النظام",
