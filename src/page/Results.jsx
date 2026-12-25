@@ -82,6 +82,7 @@ export default function Results() {
         <div className="rounded-xl border-2 border-amber-600/10 dark:border-amber-500/20 shadow-lg overflow-hidden bg-card">
           <div className="overflow-x-auto">
             <Table>
+              {/* Table Header */}
               <TableHeader>
                 <TableRow className="bg-gradient-to-r from-amber-50/50 to-transparent dark:from-amber-950/20 dark:to-transparent border-b-2 border-amber-600/10 dark:border-amber-500/20 hover:bg-gradient-to-r hover:from-amber-50/50 hover:to-transparent dark:hover:from-amber-950/20">
                   <TableHead className="text-center font-bold text-base whitespace-nowrap w-[120px] text-amber-900 dark:text-amber-100">
@@ -110,6 +111,8 @@ export default function Results() {
                   </TableHead>
                 </TableRow>
               </TableHeader>
+
+              {/* Table Body */}
               <TableBody>
                 {result?.length === 0 ? (
                   <EmptyState />
@@ -146,7 +149,7 @@ export default function Results() {
                           <span className="text-sm text-blue-600 dark:text-blue-400 font-medium">
                             {r?.createdAt
                               ? new Date(r.createdAt).toLocaleDateString(
-                                  "ar-IQ"
+                                  "ar-IQ",
                                 )
                               : "-"}
                           </span>
@@ -157,7 +160,7 @@ export default function Results() {
                                   {
                                     hour: "2-digit",
                                     minute: "2-digit",
-                                  }
+                                  },
                                 )
                               : ""}
                           </span>

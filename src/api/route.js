@@ -20,7 +20,6 @@ export function FetchLabs({ labName = "", page = 1, limit = 10 } = {}) {
     },
     staleTime: 10 * 60 * 1000,
     cacheTime: 15 * 60 * 1000,
-    refetchOnWindowFocus: false,
   };
 }
 
@@ -44,7 +43,6 @@ export function FetchUsers({ username = "", page = 1, limit = 10 } = {}) {
     },
     staleTime: 10 * 60 * 1000,
     cacheTime: 15 * 60 * 1000,
-    refetchOnWindowFocus: false,
   };
 }
 
@@ -68,7 +66,6 @@ export function FetchAllSamples({ sampleId = "", page = 1, limit = 10 } = {}) {
     },
     staleTime: 10 * 60 * 1000,
     cacheTime: 15 * 60 * 1000,
-    refetchOnWindowFocus: false,
   };
 }
 
@@ -89,7 +86,6 @@ export function FetchAllResults() {
     },
     staleTime: 10 * 60 * 1000,
     cacheTime: 15 * 60 * 1000,
-    refetchOnWindowFocus: false,
   };
 }
 
@@ -101,7 +97,7 @@ export function FetchResultsByLabId(labId, id, { page = 1, limit = 10 } = {}) {
     queryFn: async () => {
       try {
         const response = await axios.get(
-          `results?performedBy=${id}&lab=${labId}&page=${page}&limit=${limit}`
+          `results?performedBy=${id}&lab=${labId}&page=${page}&limit=${limit}`,
         );
         return response.data?.data;
       } catch (error) {
@@ -112,14 +108,13 @@ export function FetchResultsByLabId(labId, id, { page = 1, limit = 10 } = {}) {
     enabled: !!labId,
     staleTime: 10 * 60 * 1000,
     cacheTime: 15 * 60 * 1000,
-    refetchOnWindowFocus: false,
   };
 }
 
 // Fetch samples by lab ID
 export function FetchSamplesByLabId(
   labId,
-  { sampleId = "", page = 1, limit = 10 } = {}
+  { sampleId = "", page = 1, limit = 10 } = {},
 ) {
   const axios = useAxios();
   return {
@@ -127,7 +122,7 @@ export function FetchSamplesByLabId(
     queryFn: async () => {
       try {
         const response = await axios.get(
-          `samples?lab=${labId}&sampleId=${sampleId}&page=${page}&limit=${limit}`
+          `samples?lab=${labId}&sampleId=${sampleId}&page=${page}&limit=${limit}`,
         );
         return response.data?.data;
       } catch (error) {
@@ -137,7 +132,6 @@ export function FetchSamplesByLabId(
     },
     staleTime: 10 * 60 * 1000,
     cacheTime: 15 * 60 * 1000,
-    refetchOnWindowFocus: false,
   };
 }
 
@@ -158,7 +152,6 @@ export function FetchAllNotifications(page = 1, limit = 10) {
     },
     staleTime: 10 * 60 * 1000,
     cacheTime: 15 * 60 * 1000,
-    refetchOnWindowFocus: false,
   };
 }
 
@@ -181,7 +174,6 @@ export function FetchByIdNotifications(labId, page = 1, limit = 10) {
     },
     staleTime: 10 * 60 * 1000,
     cacheTime: 15 * 60 * 1000,
-    refetchOnWindowFocus: false,
   };
 }
 
@@ -204,7 +196,6 @@ export function FetchAllSamplesSelect() {
     },
     staleTime: 10 * 60 * 1000,
     cacheTime: 15 * 60 * 1000,
-    refetchOnWindowFocus: false,
   };
 }
 
@@ -225,7 +216,6 @@ export function FetchUsersSelect() {
     },
     staleTime: 10 * 60 * 1000,
     cacheTime: 15 * 60 * 1000,
-    refetchOnWindowFocus: false,
   };
 }
 
@@ -245,6 +235,5 @@ export function FetchLabsSelect() {
     },
     staleTime: 10 * 60 * 1000,
     cacheTime: 15 * 60 * 1000,
-    refetchOnWindowFocus: false,
   };
 }

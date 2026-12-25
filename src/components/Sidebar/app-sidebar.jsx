@@ -27,7 +27,7 @@ export function AppSidebar({ ...props }) {
   const allRoutes = HandleRoutes();
 
   const sidebarItems = allRoutes.filter(
-    (route) => route.name && (route.path || route.type === "header")
+    (route) => route.name && (route.path || route.type === "header"),
   );
 
   const isRouteActive = (routePath) => {
@@ -110,16 +110,18 @@ export function AppSidebar({ ...props }) {
                       isActive={active}
                       className={
                         active
-                          ? "bg-amber-600 text-white hover:bg-amber-700 dark:bg-amber-700 dark:hover:bg-amber-600 rounded-lg border border-amber-700 shadow-sm"
+                          ? "bg-amber-600 text-white hover:bg-amber-700   rounded-lg border border-amber-700 shadow-lg"
                           : "hover:bg-amber-50 dark:hover:bg-amber-900/30 rounded-lg transition-colors "
                       }
                     >
                       <Link
                         to={item.path}
-                        className="flex items-center gap-3 px-3 py-2"
+                        className="flex items-center gap-3 px-3 py-2  rounded-lg"
                       >
                         {Icon && <Icon className="h-4 w-4" />}
-                        <span className="font-medium text-sm">{item.name}</span>
+                        <span className="font-medium text-sm">
+                          {item.name}{" "}
+                        </span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>

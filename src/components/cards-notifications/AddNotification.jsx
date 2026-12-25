@@ -164,7 +164,6 @@ export default function AddNotification({ refetch }) {
               </div>
             </div>
 
-            {/* Message Section */}
             <div className="grid gap-3">
               <Label htmlFor="message">الرسالة</Label>
               <Textarea
@@ -180,7 +179,6 @@ export default function AddNotification({ refetch }) {
             </div>
           </div>
 
-          {/* Action Buttons */}
           <div className="flex justify-between items-center gap-3 mt-6">
             <Button
               type="submit"

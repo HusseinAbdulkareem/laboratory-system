@@ -70,7 +70,7 @@ export default function Labs() {
   return (
     <div className="min-h-screen" dir="rtl">
       <div className="max-w-9xl mx-auto p-4 space-y-6">
-        {/* Search & Add Section */}
+        {/* Search and Add Section */}
         <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
           <div className="relative w-full ">
             <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-amber-600 dark:text-amber-400" />

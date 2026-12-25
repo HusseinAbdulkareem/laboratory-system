@@ -4,7 +4,7 @@ export const useAxios = () => {
   const token = localStorage.getItem("token");
 
   const api = axios.create({
-    baseURL: "http://82.112.227.155:5006/api/",
+    baseURL: import.meta.env.VITE_URL_API,
 
     headers: {
       "Content-Type": "application/json",
@@ -28,7 +28,7 @@ export const useAxios = () => {
       if (token) config.headers.Authorization = `Bearer ${token}`;
       return config;
     },
-    (error) => Promise.reject(error)
+    (error) => Promise.reject(error),
   );
 
   api.interceptors.response.use(
@@ -54,7 +54,7 @@ export const useAxios = () => {
         window.location.href = "/login";
       }
       return Promise.reject(error);
-    }
+    },
   );
 
   return api;

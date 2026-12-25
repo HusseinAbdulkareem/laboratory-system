@@ -1,19 +1,22 @@
 import React, { createContext, useEffect, useState } from "react";
+
 export const Context = createContext(null);
+
 export const ContextProvider = ({ children }) => {
+  // Token state
   const [token, setToken] = useState(() => {
     const storedToken = localStorage.getItem("token");
-    // If no token exists, ensure localStorage is clean
     if (!storedToken) {
       localStorage.removeItem("user");
       return null;
     }
     return storedToken;
   });
+
+  // User state
   const [userToken, setUserToken] = useState(() => {
     const user = localStorage.getItem("user");
     const storedToken = localStorage.getItem("token");
-    // If no token, clear user data as wellx
     if (!storedToken) {
       localStorage.removeItem("user");
       return null;
@@ -21,55 +24,33 @@ export const ContextProvider = ({ children }) => {
     return user ? JSON.parse(user) : null;
   });
 
-  const id = userToken?.id;
-  const lab = userToken?.lab;
+  const { id, lab } = userToken || {};
 
+  // User info
   const getRoleType = (roleId) => {
-    switch (roleId) {
-      case 1:
-        return "superAdmin";
-      case 2:
-        return "admin";
-      case 3:
-        return "lab_manager";
-      default:
-        return null;
-    }
+    if (roleId === 1) return "superAdmin";
+    if (roleId === 2) return "admin";
+    if (roleId === 3) return "lab_manager";
+    return null;
   };
 
   const userType = userToken?.role || getRoleType(userToken?.userRole?.roleId);
 
+  // Sync token & user to localStorage
   useEffect(() => {
     if (token) {
       localStorage.setItem("token", token);
-    } else {
-      localStorage.removeItem("token");
     }
-
     if (userToken) {
       localStorage.setItem("user", JSON.stringify(userToken));
-    } else {
-      localStorage.removeItem("user");
     }
   }, [token, userToken]);
 
-  useEffect(() => {
-    if (!token) return;
-
-    const interval = setInterval(() => {
-      removeToken();
-      removeUserToken();
-    }, 3 * 60 * 60 * 1000); // 3 hours
-
-    return () => clearInterval(interval);
-  }, [token]);
-
-  const removeToken = () => {
+  // Remove token & user together
+  const removeAuth = () => {
     setToken(null);
-    localStorage.removeItem("token");
-  };
-  const removeUserToken = () => {
     setUserToken(null);
+    localStorage.removeItem("token");
     localStorage.removeItem("user");
   };
 
@@ -78,8 +59,7 @@ export const ContextProvider = ({ children }) => {
     setToken,
     userToken,
     setUserToken,
-    removeToken,
-    removeUserToken,
+    removeAuth,
     id,
     userType,
     lab,

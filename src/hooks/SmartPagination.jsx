@@ -8,7 +8,6 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 
-// Custom smart pagination logic
 function getSmartPages(totalPages, currentPage) {
   const pages = [];
   if (totalPages <= 5) {
@@ -54,7 +53,6 @@ export default function SmartPagination({
           />
         </PaginationItem>
 
-        {/* Smart Pagination with Ellipsis */}
         {getSmartPages(totalPages, currentPage).map((pageNum, idx) =>
           pageNum === "..." ? (
             <PaginationItem key={"ellipsis-" + idx}>

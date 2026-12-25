@@ -160,7 +160,7 @@ export default function Users() {
                           <span className="text-sm text-blue-600 dark:text-blue-400 font-medium">
                             {user?.createdAt
                               ? new Date(user.createdAt).toLocaleDateString(
-                                  "ar-IQ"
+                                  "ar-IQ",
                                 )
                               : "-"}
                           </span>
@@ -171,7 +171,7 @@ export default function Users() {
                                   {
                                     hour: "2-digit",
                                     minute: "2-digit",
-                                  }
+                                  },
                                 )
                               : ""}
                           </span>

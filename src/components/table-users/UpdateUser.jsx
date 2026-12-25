@@ -60,7 +60,7 @@ export default function UpdateUser({ refetch, users }) {
       setOpen(false);
     } catch (error) {
       toast.error(
-        error?.response?.data?.message || "حدث خطأ أثناء تحديث المستخدم"
+        error?.response?.data?.message || "حدث خطأ أثناء تحديث المستخدم",
       );
     } finally {
       setIsLoading(false);
@@ -127,7 +127,7 @@ export default function UpdateUser({ refetch, users }) {
               onValueChange={(value) =>
                 SetFormData({ ...formData, role: value })
               }
-              disabled={isLoading}
+              disabled
             >
               <SelectTrigger className="w-full">
                 <SelectValue placeholder="اختر الدور" />
@@ -140,6 +140,9 @@ export default function UpdateUser({ refetch, users }) {
                 </SelectGroup>
               </SelectContent>
             </Select>
+            <p className="text-xs text-muted-foreground">
+              لا يمكن تغيير الدور بعد إنشاء المستخدم
+            </p>
           </div>
 
           <div className="grid gap-2">
@@ -160,8 +163,11 @@ export default function UpdateUser({ refetch, users }) {
               name="licenseNumber"
               value={formData.licenseNumber}
               onChange={handleChange}
-              disabled={isLoading}
+              disabled
             />
+            <p className="text-xs text-muted-foreground">
+              لا يمكن تغيير رقم الرخصة بعد إنشاء المستخدم
+            </p>
           </div>
         </div>
         <DialogFooter className="gap-3">
